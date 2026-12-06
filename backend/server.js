@@ -6,6 +6,10 @@ import jwt from "jsonwebtoken";
 
 import User from "./models/User.js";
 import Post from "./models/Post.js";
+import uploadRoutes from "./routes/uploadRoutes.js";
+
+import authenticateToken from "./middleware/authMiddleware.js";
+import adminMiddleware from "./middleware/adminMiddleware.js";
 
 dotenv.config();
 
@@ -28,33 +32,16 @@ mongoose
   });
 
 // =====================================
-// JWT AUTHENTICATION MIDDLEWARE
+// CLOUDINARY IMAGE UPLOAD API
+// ADMIN ONLY
 // =====================================
 
-const authenticateToken = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-
-  const token =
-    authHeader && authHeader.startsWith("Bearer ")
-      ? authHeader.split(" ")[1]
-      : null;
-
-  if (!token) {
-    return res.status(401).json({
-      message: "Access denied. Token required.",
-    });
-  }
-
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded;
-    next();
-  } catch (error) {
-    return res.status(403).json({
-      message: "Invalid or expired token",
-    });
-  }
-};
+app.use(
+  "/api/upload",
+  authenticateToken,
+  adminMiddleware,
+  uploadRoutes
+);
 
 // =====================================
 // HOME ROUTE
@@ -66,6 +53,7 @@ app.get("/", (req, res) => {
 
 // =====================================
 // SIGNUP API
+// DEFAULT ROLE: USER
 // =====================================
 
 app.post("/api/auth/signup", async (req, res) => {
@@ -103,10 +91,12 @@ app.post("/api/auth/signup", async (req, res) => {
       });
     }
 
+    // Never accept admin role from public signup
     const user = new User({
       name: name.trim(),
       email: normalizedEmail,
       password,
+      role: "user",
     });
 
     await user.save();
@@ -117,8 +107,10 @@ app.post("/api/auth/signup", async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     });
+
   } catch (error) {
     if (error.code === 11000) {
       return res.status(409).json({
@@ -180,8 +172,10 @@ app.post("/api/auth/login", async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        role: user.role || "user",
       },
     });
+
   } catch (error) {
     res.status(500).json({
       message: error.message,
@@ -191,54 +185,74 @@ app.post("/api/auth/login", async (req, res) => {
 
 // =====================================
 // PROFILE API
+// AUTHENTICATED USERS
 // =====================================
 
-app.get("/api/auth/profile", authenticateToken, async (req, res) => {
-  try {
-    const user = await User.findById(req.user.userId).select("-password");
+app.get(
+  "/api/auth/profile",
+  authenticateToken,
+  async (req, res) => {
+    try {
+      const user = await User.findById(
+        req.user.userId
+      ).select("-password");
 
-    if (!user) {
-      return res.status(404).json({
-        message: "User not found",
+      if (!user) {
+        return res.status(404).json({
+          message: "User not found",
+        });
+      }
+
+      res.json(user);
+
+    } catch (error) {
+      res.status(500).json({
+        message: error.message,
       });
     }
-
-    res.json(user);
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
   }
-});
+);
 
 // =====================================
 // GET ALL POSTS
-// SERVER-SIDE SEARCH, FILTER & PAGINATION
+// SEARCH, FILTER & PAGINATION
+// PUBLIC ACCESS
 // =====================================
 
 app.get("/api/posts", async (req, res) => {
   try {
-    const search = String(req.query.search || "").trim();
-    const category = String(req.query.category || "").trim();
+    const search = String(
+      req.query.search || ""
+    ).trim();
 
-    const page = Math.max(1, parseInt(req.query.page) || 1);
+    const category = String(
+      req.query.category || ""
+    ).trim();
+
+    const page = Math.max(
+      1,
+      parseInt(req.query.page) || 1
+    );
 
     const limit = Math.min(
       100,
       Math.max(1, parseInt(req.query.limit) || 5)
     );
 
-    // Build MongoDB filter
     const filter = {};
 
     // SEARCH ACROSS MULTIPLE FIELDS
+
     if (search.length > 0) {
       const escapedSearch = search.replace(
         /[.*+?^${}()|[\]\\]/g,
         "\\$&"
       );
 
-      const searchRegex = new RegExp(escapedSearch, "i");
+      const searchRegex = new RegExp(
+        escapedSearch,
+        "i"
+      );
 
       filter.$or = [
         { title: searchRegex },
@@ -250,30 +264,28 @@ app.get("/api/posts", async (req, res) => {
     }
 
     // CATEGORY FILTER
+
     if (category.length > 0) {
       filter.category = category;
     }
 
-    // COUNT MATCHING POSTS
     const totalPosts = await Post.countDocuments(filter);
 
-    // CALCULATE PAGINATION
-    const totalPages = Math.ceil(totalPosts / limit);
+    const totalPages = Math.ceil(
+      totalPosts / limit
+    );
 
     const skip = (page - 1) * limit;
 
-    // FETCH MATCHING POSTS
     const posts = await Post.find(filter)
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
 
-    // DEBUGGING OUTPUT
     console.log("Search Query:", search);
     console.log("Category:", category);
     console.log("Matching Posts:", totalPosts);
 
-    // SEND RESPONSE
     res.status(200).json({
       posts,
       currentPage: page,
@@ -294,6 +306,7 @@ app.get("/api/posts", async (req, res) => {
 
 // =====================================
 // GET SINGLE POST
+// PUBLIC ACCESS
 // =====================================
 
 app.get("/api/posts/:id", async (req, res) => {
@@ -323,131 +336,153 @@ app.get("/api/posts/:id", async (req, res) => {
 
 // =====================================
 // CREATE POST
+// ADMIN ONLY
 // =====================================
 
-app.post("/api/posts", authenticateToken, async (req, res) => {
-  try {
-    const {
-      title,
-      category,
-      date,
-      image,
-      description,
-      content,
-    } = req.body;
+app.post(
+  "/api/posts",
+  authenticateToken,
+  adminMiddleware,
+  async (req, res) => {
+    try {
+      const {
+        title,
+        category,
+        date,
+        image,
+        description,
+        content,
+      } = req.body;
 
-    const user = await User.findById(req.user.userId);
+      const user = await User.findById(
+        req.user.userId
+      );
 
-    if (!user) {
-      return res.status(404).json({
-        message: "User not found",
+      if (!user) {
+        return res.status(404).json({
+          message: "User not found",
+        });
+      }
+
+      const post = new Post({
+        title,
+        category,
+        author: user.name,
+        date,
+        image,
+        description,
+        content,
+      });
+
+      const savedPost = await post.save();
+
+      res.status(201).json(savedPost);
+
+    } catch (error) {
+      res.status(400).json({
+        message: error.message,
       });
     }
-
-    const post = new Post({
-      title,
-      category,
-      author: user.name,
-      date,
-      image,
-      description,
-      content,
-    });
-
-    const savedPost = await post.save();
-
-    res.status(201).json(savedPost);
-
-  } catch (error) {
-    res.status(400).json({
-      message: error.message,
-    });
   }
-});
+);
 
 // =====================================
 // UPDATE POST
+// ADMIN ONLY
 // =====================================
 
-app.put("/api/posts/:id", authenticateToken, async (req, res) => {
-  try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(400).json({
-        message: "Invalid post ID",
+app.put(
+  "/api/posts/:id",
+  authenticateToken,
+  adminMiddleware,
+  async (req, res) => {
+    try {
+      if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(400).json({
+          message: "Invalid post ID",
+        });
+      }
+
+      const allowedFields = [
+        "title",
+        "category",
+        "date",
+        "image",
+        "description",
+        "content",
+      ];
+
+      const updates = {};
+
+      for (const field of allowedFields) {
+        if (req.body[field] !== undefined) {
+          updates[field] = req.body[field];
+        }
+      }
+
+      const updatedPost = await Post.findByIdAndUpdate(
+        req.params.id,
+        updates,
+        {
+          new: true,
+          runValidators: true,
+        }
+      );
+
+      if (!updatedPost) {
+        return res.status(404).json({
+          message: "Post not found",
+        });
+      }
+
+      res.json(updatedPost);
+
+    } catch (error) {
+      res.status(400).json({
+        message: error.message,
       });
     }
-
-    const allowedFields = [
-      "title",
-      "category",
-      "date",
-      "image",
-      "description",
-      "content",
-    ];
-
-    const updates = {};
-
-    for (const field of allowedFields) {
-      if (req.body[field] !== undefined) {
-        updates[field] = req.body[field];
-      }
-    }
-
-    const updatedPost = await Post.findByIdAndUpdate(
-      req.params.id,
-      updates,
-      {
-        new: true,
-        runValidators: true,
-      }
-    );
-
-    if (!updatedPost) {
-      return res.status(404).json({
-        message: "Post not found",
-      });
-    }
-
-    res.json(updatedPost);
-
-  } catch (error) {
-    res.status(400).json({
-      message: error.message,
-    });
   }
-});
+);
 
 // =====================================
 // DELETE POST
+// ADMIN ONLY
 // =====================================
 
-app.delete("/api/posts/:id", authenticateToken, async (req, res) => {
-  try {
-    if (!mongoose.isValidObjectId(req.params.id)) {
-      return res.status(400).json({
-        message: "Invalid post ID",
+app.delete(
+  "/api/posts/:id",
+  authenticateToken,
+  adminMiddleware,
+  async (req, res) => {
+    try {
+      if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(400).json({
+          message: "Invalid post ID",
+        });
+      }
+
+      const deletedPost = await Post.findByIdAndDelete(
+        req.params.id
+      );
+
+      if (!deletedPost) {
+        return res.status(404).json({
+          message: "Post not found",
+        });
+      }
+
+      res.json({
+        message: "Post deleted successfully",
+      });
+
+    } catch (error) {
+      res.status(500).json({
+        message: error.message,
       });
     }
-
-    const deletedPost = await Post.findByIdAndDelete(req.params.id);
-
-    if (!deletedPost) {
-      return res.status(404).json({
-        message: "Post not found",
-      });
-    }
-
-    res.json({
-      message: "Post deleted successfully",
-    });
-
-  } catch (error) {
-    res.status(500).json({
-      message: error.message,
-    });
   }
-});
+);
 
 // =====================================
 // START SERVER
@@ -456,5 +491,7 @@ app.delete("/api/posts/:id", authenticateToken, async (req, res) => {
 const PORT = process.env.PORT || 5001;
 
 app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
+  console.log(
+    `Server running at http://localhost:${PORT}`
+  );
 });

@@ -1,119 +1,167 @@
-Blog Management System
+Blog Management System with Role-Based Access Control
 
-About the Project
+📌 Project Overview
 
-Blog Management System is a full-stack web application that allows users to create, manage, edit, delete, and search blog posts. It provides a simple and user-friendly interface for managing articles.
+The Blog Management System is a full-stack web application that allows users to read and explore blog articles. It includes role-based access control (RBAC), which provides different permissions for Admin and User accounts.
 
-Features
+Admins can create, edit, and delete blog articles, while regular users can browse and read published articles.
+
+🚀 Features
 
 - User Registration and Login
-- JWT Authentication
-- Create Blog Posts
-- View Blog Posts
-- Edit Blog Posts
-- Delete Blog Posts
+- Secure Authentication using JWT
+- Role-Based Access Control (Admin and User)
+- Admin Dashboard
+- Create, Edit, and Delete Articles (Admin only)
+- View and Read Blog Articles
 - Search Articles
-- Filter by Category
+- Category-Based Filtering
 - Pagination
+- Image Upload using Cloudinary
+- Protected Frontend and Backend Routes
 - MongoDB Database Integration
+- Responsive User Interface
 
-Technologies Used
+🛠️ Technologies Used
 
-Frontend:
+Frontend
 
 - React.js
+- JavaScript
 - HTML
 - CSS
-- JavaScript
+- React Router DOM
 
-Backend:
+Backend
 
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- JWT
+- JSON Web Token (JWT)
 - bcryptjs
+- Cloudinary
+- Multer
 
-Project Structure
+👥 User Roles
+
+Admin
+
+- Access the Admin Dashboard.
+- Create new articles.
+- Edit existing articles.
+- Delete articles.
+- Upload article images.
+- Manage blog content.
+
+User
+
+- Register and log in.
+- View blog articles.
+- Search articles.
+- Filter articles by category.
+- Read full articles.
+
+📂 Project Structure
 
 Blog-Management-System/
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
 │
 ├── backend/
+│   ├── config/
+│   ├── middleware/
 │   ├── models/
 │   ├── routes/
 │   ├── server.js
+│   ├── seedPosts.js
 │   └── package.json
 │
-├── .gitignore
+├── src/
+│   ├── assets/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+│
+├── public/
+├── package.json
 └── README.md
 
-Installation and Setup
+⚙️ Installation and Setup
 
 1. Clone the Repository
 
-git clone YOUR_REPOSITORY_URL
+git clone YOUR_GITHUB_REPOSITORY_URL
 
-2. Navigate to the Project
+2. Install Frontend Dependencies
 
-cd Blog-Management-System
-
-3. Install Frontend Dependencies
-
-cd frontend
 npm install
 
-4. Run Frontend
-
-npm run dev
-
-5. Install Backend Dependencies
-
-Open another terminal:
+3. Install Backend Dependencies
 
 cd backend
 npm install
 
-6. Configure Environment Variables
+4. Configure Environment Variables
 
 Create a ".env" file inside the backend folder:
 
-PORT=5001
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
 
-7. Run Backend
+5. Start the Backend
+
+From the backend folder:
 
 npm run dev
 
-📸 Screenshots
+6. Start the Frontend
 
-Homepage
+Open another terminal in the project root:
 
-!["Homepage"](screenshots/homepage.png)
+npm run dev
 
-Signup Page
+Open the local URL displayed by Vite in your browser.
 
-!["Signup"](screenshots/signup.png)
+🔐 Security
 
-Login Page
+- Passwords are hashed using bcryptjs.
+- JWT is used for authentication.
+- Admin routes are protected.
+- Regular users cannot access admin-only operations.
+- Backend authorization checks prevent unauthorized article management.
+- New registrations receive the default User role.
 
-!["Login"](screenshots/login.png)
+📸 Project Screenshots
 
-Article Page
+1. User Home Page
 
-!["Article"](screenshots/article.png)
+!["User Home Page"](screenshots/userhomepage.png)
 
-Project Objective
+2. Admin Login Page
 
-The objective of this project is to develop a full-stack web application and gain practical experience in React, REST APIs, authentication, database integration, and CRUD operations.
+!["Admin Login Page"](screenshots/adminpage.png)
 
-Developed By
+3. Backend
+
+["Backend"](screenshots/backend.png)
+
+4. User Homepage
+
+!["User Homepage"](screenshots/userpage.png)
+
+
+
+🎯 Learning Outcomes
+
+- Developed a full-stack application using React and Node.js.
+- Implemented user authentication and authorization.
+- Learned role-based access control.
+- Integrated MongoDB with Mongoose.
+- Implemented CRUD operations.
+- Integrated Cloudinary for image uploads.
+- Protected frontend and backend routes.
+- Improved understanding of REST APIs and application security.
+
+👩‍💻 Author
 
 Khairunnisa Ladkhan Athani
 
-Computer Science and Engineering
+B.E. Computer Science and Engineering

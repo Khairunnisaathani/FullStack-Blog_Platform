@@ -23,8 +23,17 @@ password: {
   minlength: 6,
 },
 
+// User Role
+role: {
+  type: String,
+  enum: ["user", "admin"],
+  default: "user",
 },
-{ timestamps: true }
+
+},
+{
+timestamps: true,
+}
 );
 
 // Hash password before saving
@@ -35,10 +44,13 @@ this.password = await bcrypt.hash(this.password, 12);
 });
 
 // Compare entered password
-userSchema.methods.comparePassword = async function (enteredPassword) {
+userSchema.methods.comparePassword = async function (
+enteredPassword
+) {
 return bcrypt.compare(enteredPassword, this.password);
 };
 
+// Create User Model
 const User = mongoose.model("User", userSchema);
 
 export default User;
