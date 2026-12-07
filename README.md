@@ -141,7 +141,7 @@ Open the local URL displayed by Vite in your browser.
 
 3. Backend
 
-["Backend"](screenshots/backend.png)
+!["Backend"](screenshots/backend.png)
 
 4. User Homepage
 
