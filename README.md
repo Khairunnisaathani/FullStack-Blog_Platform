@@ -1,120 +1,66 @@
-BlogSpace – Full Stack Blog Platform
+Security and Performance Review
 
-About the Project
+Security and performance improvements were implemented in the BlogSpace full-stack application to make it safer, more reliable, and efficient.
 
-BlogSpace is a full-stack blogging platform where users can create, publish, read, edit, and delete blog posts. It provides a simple and user-friendly interface for sharing ideas, knowledge, experiences, and stories.
+1. Input Validation
 
-Features
+- Added input validation using Express Validator.
+- Title must contain at least 3 characters.
+- Required fields cannot be empty.
+- Content must contain at least 10 characters.
+- Invalid data is rejected before it is saved to MongoDB.
 
-- User Registration and Login
-- Secure Authentication using JWT
-- Create New Blog Posts
-- Edit and Delete Blog Posts
-- Upload Blog Images
-- Search Blog Posts
-- Filter Blogs by Category
-- Read Published Blogs
-- Responsive User Interface
+Benefit: Prevents invalid and incomplete data from entering the database.
 
-Technologies Used
+2. CORS Security
 
-Frontend
+- Configured CORS in the Express backend.
+- Allowed requests from the authorised frontend origin.
+- Configured permitted HTTP methods and request headers.
 
-- React.js
-- HTML
-- CSS
-- JavaScript
+Benefit: Controls which browser-based frontend origins can access the backend API.
 
-Backend
+3. Rate Limiting
 
-- Node.js
-- Express.js
-- REST API
+- Integrated "express-rate-limit".
+- Applied rate limiting to authentication routes.
+- Limited login and signup requests to 10 requests per 15 minutes.
 
-Database and Services
+Benefit: Helps protect authentication routes against excessive repeated requests and brute-force attempts.
 
-- MongoDB Atlas
-- Cloudinary
-- JWT Authentication
+4. Environment Variables and Secret Protection
 
-Deployment
+- Stored sensitive configuration in environment variables.
+- Used ".env" for MongoDB URI, JWT secret and Cloudinary credentials.
+- Added ".env" to ".gitignore".
+- Avoided uploading sensitive credentials to GitHub.
 
-- Vercel – Frontend
-- Railway – Backend
+Benefit: Keeps important application credentials separate from the source code.
 
-Project Structure
+5. Image Optimisation
 
-FullStack_Blog_Platform/
-│
-├── public/
-├── src/
-│
-├── backend/
-│   ├── config/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── server.js
-│   └── package.json
-│
-├── package.json
-└── README.md
+- Used Cloudinary for image uploads and storage.
+- Restricted image uploads to supported image formats.
+- Set a maximum image size of 5 MB.
+- Applied automatic image quality using "quality: "auto"".
+- Used "fetch_format: "auto"" to deliver suitable image formats.
+- Applied image resizing transformations with a maximum width and height of 1200 pixels.
 
-Installation and Setup
+Benefit: Helps reduce image size and improve image delivery and website loading performance.
 
-1. Clone the Repository
+Testing and Verification
 
-git clone https://github.com/Khairunnisaathani/FullStack_Blog_Platform.git
+The following checks were performed:
 
-2. Open the Project
+- Verified input validation for required fields.
+- Tested authentication rate limiting.
+- Checked CORS configuration.
+- Verified environment variable protection.
+- Tested image uploads.
+- Confirmed MongoDB Atlas connection.
+- Verified retrieval of existing blog articles through the Posts API.
+- Confirmed that the existing 11 articles were accessible.
 
-cd FullStack_Blog_Platform
+Conclusion
 
-3. Install Frontend Dependencies
-
-npm install
-
-4. Start Frontend
-
-npm run dev
-
-5. Install Backend Dependencies
-
-Open another terminal:
-
-cd backend
-npm install
-
-6. Start Backend
-
-npm start
-
-Environment Variables
-
-Create a ".env" file inside the backend folder.
-
-
-
-Project Objective
-
-The main objective of BlogSpace is to provide an online platform where users can easily share their thoughts, knowledge, and experiences through blog posts.
-
-Future Enhancements
-
-- Admin Dashboard
-- Comments and Likes
-- User Profile Management
-- Blog Bookmarking
-- Improved Security and Performance
-
-Author
-
-Khairunnisa Ladkhan Athani
-
-GitHub: https://github.com/Khairunnisaathani
-
-LinkedIn: https://www.linkedin.com/in/khairunnisa-athani-963186444/
-
----
-
-⭐ If you find this project useful, feel free to explore the repository!
+The security and performance review improved the reliability and protection of the BlogSpace application. Input validation, CORS configuration, rate limiting, environment variable protection and image optimisation help make the application more secure and efficient.
