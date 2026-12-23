@@ -1,70 +1,53 @@
-Blog Management System with Role-Based Access Control
+BlogSpace – Full Stack Blog Platform
 
-📌 Project Overview
+About the Project
 
-The Blog Management System is a full-stack web application that allows users to read and explore blog articles. It includes role-based access control (RBAC), which provides different permissions for Admin and User accounts.
+BlogSpace is a full-stack blogging platform where users can create, publish, read, edit, and delete blog posts. It provides a simple and user-friendly interface for sharing ideas, knowledge, experiences, and stories.
 
-Admins can create, edit, and delete blog articles, while regular users can browse and read published articles.
-
-🚀 Features
+Features
 
 - User Registration and Login
 - Secure Authentication using JWT
-- Role-Based Access Control (Admin and User)
-- Admin Dashboard
-- Create, Edit, and Delete Articles (Admin only)
-- View and Read Blog Articles
-- Search Articles
-- Category-Based Filtering
-- Pagination
-- Image Upload using Cloudinary
-- Protected Frontend and Backend Routes
-- MongoDB Database Integration
+- Create New Blog Posts
+- Edit and Delete Blog Posts
+- Upload Blog Images
+- Search Blog Posts
+- Filter Blogs by Category
+- Read Published Blogs
 - Responsive User Interface
 
-🛠️ Technologies Used
+Technologies Used
 
 Frontend
 
 - React.js
-- JavaScript
 - HTML
 - CSS
-- React Router DOM
+- JavaScript
 
 Backend
 
 - Node.js
 - Express.js
-- MongoDB
-- Mongoose
-- JSON Web Token (JWT)
-- bcryptjs
+- REST API
+
+Database and Services
+
+- MongoDB Atlas
 - Cloudinary
-- Multer
+- JWT Authentication
 
-👥 User Roles
+Deployment
 
-Admin
+- Vercel – Frontend
+- Railway – Backend
 
-- Access the Admin Dashboard.
-- Create new articles.
-- Edit existing articles.
-- Delete articles.
-- Upload article images.
-- Manage blog content.
+Project Structure
 
-User
-
-- Register and log in.
-- View blog articles.
-- Search articles.
-- Filter articles by category.
-- Read full articles.
-
-📂 Project Structure
-
-Blog-Management-System/
+FullStack_Blog_Platform/
+│
+├── public/
+├── src/
 │
 ├── backend/
 │   ├── config/
@@ -72,96 +55,66 @@ Blog-Management-System/
 │   ├── models/
 │   ├── routes/
 │   ├── server.js
-│   ├── seedPosts.js
 │   └── package.json
 │
-├── src/
-│   ├── assets/
-│   ├── App.jsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.jsx
-│
-├── public/
 ├── package.json
 └── README.md
 
-⚙️ Installation and Setup
+Installation and Setup
 
 1. Clone the Repository
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Khairunnisaathani/FullStack_Blog_Platform.git
 
-2. Install Frontend Dependencies
+2. Open the Project
+
+cd FullStack_Blog_Platform
+
+3. Install Frontend Dependencies
 
 npm install
 
-3. Install Backend Dependencies
+4. Start Frontend
+
+npm run dev
+
+5. Install Backend Dependencies
+
+Open another terminal:
 
 cd backend
 npm install
 
-4. Configure Environment Variables
+6. Start Backend
 
-Create a ".env" file inside the backend folder:
+npm start
 
+Environment Variables
 
-5. Start the Backend
-
-From the backend folder:
-
-npm run dev
-
-6. Start the Frontend
-
-Open another terminal in the project root:
-
-npm run dev
-
-Open the local URL displayed by Vite in your browser.
-
-🔐 Security
-
-- Passwords are hashed using bcryptjs.
-- JWT is used for authentication.
-- Admin routes are protected.
-- Regular users cannot access admin-only operations.
-- Backend authorization checks prevent unauthorized article management.
-- New registrations receive the default User role.
-
-📸 Project Screenshots
-
-1. User Home Page
-
-!["User Home Page"](screenshots/userhomepage.png)
-
-2. Admin Login Page
-
-!["Admin Login Page"](screenshots/adminpage.png)
-
-3. Backend
-
-!["Backend"](screenshots/backend.png)
-
-4. User Homepage
-
-!["User Homepage"](screenshots/userpage.png)
+Create a ".env" file inside the backend folder.
 
 
 
-🎯 Learning Outcomes
+Project Objective
 
-- Developed a full-stack application using React and Node.js.
-- Implemented user authentication and authorization.
-- Learned role-based access control.
-- Integrated MongoDB with Mongoose.
-- Implemented CRUD operations.
-- Integrated Cloudinary for image uploads.
-- Protected frontend and backend routes.
-- Improved understanding of REST APIs and application security.
+The main objective of BlogSpace is to provide an online platform where users can easily share their thoughts, knowledge, and experiences through blog posts.
 
-👩‍💻 Author
+Future Enhancements
+
+- Admin Dashboard
+- Comments and Likes
+- User Profile Management
+- Blog Bookmarking
+- Improved Security and Performance
+
+Author
 
 Khairunnisa Ladkhan Athani
 
-B.E. Computer Science and Engineering
+GitHub: https://github.com/Khairunnisaathani
+
+LinkedIn: https://www.linkedin.com/in/khairunnisa-athani-963186444/
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository!
