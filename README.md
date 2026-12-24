@@ -1,77 +1,62 @@
 BlogSpace – Full Stack Blog Platform
 
-A full-stack blogging application where users can create, read, update, and delete blog posts. BlogSpace provides a simple and user-friendly platform to share ideas, stories, and knowledge.
-
----
-
 1. Project Overview
 
-BlogSpace is a full-stack web application developed using React.js, Node.js, Express.js, and MongoDB.
+BlogSpace is a full-stack blogging application developed using React, Node.js, Express.js and MongoDB.
 
-The application allows users to register, log in, create blog posts, upload images, search articles, filter blogs by category, and manage their content.
+It allows users to register, log in, create blog posts, edit and delete their posts, search articles and explore blogs by category.
 
-It provides authentication, role-based access control, image storage, and a responsive user interface.
-
----
+The application also includes authentication, role-based access control and image uploading using Cloudinary.
 
 2. Features
 
 - User Registration and Login
-- JWT-based Authentication
-- Create New Blog Posts
-- View Blog Posts
-- Edit Existing Blog Posts
-- Delete Blog Posts
-- Image Upload using Cloudinary
-- Search Blog Posts
-- Filter Blogs by Category
-- Pagination
+- JWT Authentication
 - Role-Based Access Control
-- Protected API Routes
+- Create, Read, Update and Delete Blogs
+- Search Blog Posts
+- Category Filtering
+- Pagination
+- Image Upload using Cloudinary
+- Admin and User Roles
 - Responsive User Interface
-
----
+- API Testing
 
 3. Technologies Used
 
 Frontend
 
 - React.js
-- HTML5
-- CSS3
 - JavaScript
+- HTML
+- CSS
 - Vite
 
 Backend
 
 - Node.js
 - Express.js
+- REST API
+
+Database
+
 - MongoDB
-- Mongoose
-- JSON Web Token (JWT)
-- Multer
+- MongoDB Atlas
+
+Other Tools
+
 - Cloudinary
-
-Testing
-
+- JWT
 - Vitest
-- API Testing
-
-Development Tools
-
-- Visual Studio Code
-- Git
-- GitHub
-- Postman
-
----
+- Git and GitHub
+- Vercel
+- Render
 
 4. Project Folder Structure
 
-FullStack-Blog_Platform/
+FullStack/
 │
 ├── public/
-│
 ├── src/
 │   ├── components/
 │   ├── pages/
@@ -89,32 +74,26 @@ FullStack-Blog_Platform/
 │   └── package.json
 │
 ├── screenshots/
-│   ├── architecture.png
 │   ├── homepage.png
 │   ├── login.png
 │   ├── signup.png
 │   ├── create-blog.png
-│   └── blog-details.png
+│   ├── blog-details.png
+│   ├── admin-dashboard.png
+│   └── architecture.png
 │
 ├── package.json
-├── README.md
-└── .gitignore
-
-Note: This is the intended structure. Actual component and folder names may differ in your repository.
-
----
+└── README.md
 
 5. Installation and Setup
 
-Follow these steps to run the project locally.
-
 Step 1: Clone the Repository
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone YOUR_GITHUB_REPOSITORY_LINK
 
 Step 2: Open the Project
 
-cd FullStack-Blog_Platform
+cd YOUR_REPOSITORY_NAME
 
 Step 3: Install Frontend Dependencies
 
@@ -127,12 +106,9 @@ npm install
 
 Step 5: Configure Environment Variables
 
+Create a ".env" file inside the backend folder.
 
-Step 5: Configure Environment Variables
-
-Create a ".env" file inside the "backend" folder to configure the application.
-
-Add the following environment variables:
+Add the following variables:
 
 PORT=5001
 MONGODB_URI=your_mongodb_connection_string
@@ -141,184 +117,153 @@ CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
-Environment Variable Description
+Replace the placeholder values with your actual credentials.
 
-Variable| Description
-PORT| Specifies the port number used by the backend server.
-MONGODB_URI| MongoDB Atlas connection string used to connect the database.
-JWT_SECRET| Secret key used to generate and verify JWT authentication tokens.
-CLOUDINARY_CLOUD_NAME| Cloudinary account cloud name.
-CLOUDINARY_API_KEY| Cloudinary API key used for image uploads.
-CLOUDINARY_API_SECRET| Cloudinary API secret used for secure image uploads.
-
-Where to Get the Credentials
-
-- MongoDB URI: MongoDB Atlas → Database → Connect → Drivers.
-- JWT Secret: Generate your own strong, private secret key.
-- Cloudinary credentials: Cloudinary Dashboard → API Environment Details.
-
-Configuration Instructions
-
-1. Create a ".env" file inside the backend folder.
-2. Add the environment variable names.
-3. Replace example values with your actual credentials.
-4. Save the file.
-5. Restart the backend server.
-
-Security Instructions:
-
-- Never upload ".env" to GitHub.
-- Add ".env" to ".gitignore".
-- Never expose passwords, API keys, or secret keys.
-- Configure the same environment variables securely in your deployment platform.
-
+Important: Never upload your actual ".env" file or secret credentials to GitHub.
 
 Step 6: Start the Backend Server
 
-Inside the backend folder, run:
+Open the backend terminal:
 
+cd backend
 npm run dev
 
-Backend server:
+Backend URL:
 
 http://localhost:5001
 
 Step 7: Start the Frontend
 
-Open another terminal in the main project folder.
-
-Run:
+Open another terminal in the project root:
 
 npm run dev
 
-Open the local URL displayed by Vite, usually:
+Frontend URL:
 
 http://localhost:5173
 
----
+The application is now ready to use.
 
 6. API Documentation
 
-The backend provides REST APIs for authentication, blog management, and image uploads.
-
-Base URL
+Base URL:
 
 http://localhost:5001
 
-Authentication APIs
+All APIs use JSON unless otherwise specified.
 
-Method| Endpoint| Description
-POST| /api/auth/signup| Register a new user
-POST| /api/auth/login| Login an existing user
+A. Authentication APIs
 
-Blog Management APIs
+1. User Registration
 
-Method| Endpoint| Description
-GET| /api/posts| Retrieve all blog posts
-POST| /api/posts| Create a new blog post
-PUT| /api/posts/:id| Update an existing blog post
-DELETE| /api/posts/:id| Delete a blog post
+- Method: POST
+- Endpoint: "/api/auth/signup"
+- Description: Registers a new user.
 
-Image Upload API
+Request Body:
 
-Method| Endpoint| Description
-POST| /api/upload| Upload an image using Cloudinary
+{
+  "name": "Khairunnisa",
+  "email": "user@example.com",
+  "password": "your_password"
+}
 
-API Request Details
+2. User Login
 
-POST – Register User
+- Method: POST
+- Endpoint: "/api/auth/login"
+- Description: Authenticates a registered user.
 
-Endpoint:
+Request Body:
 
-/api/auth/signup
+{
+  "email": "user@example.com",
+  "password": "your_password"
+}
 
-Purpose: Creates a new user account.
+The authentication API provides the login response and authentication token according to the backend implementation.
 
-POST – Login User
+B. Blog APIs
 
-Endpoint:
+3. Get All Blog Posts
 
-/api/auth/login
+- Method: GET
+- Endpoint: "/api/posts"
+- Description: Retrieves blog posts.
 
-Purpose: Authenticates a registered user.
+4. Create a Blog Post
 
-GET – Retrieve Blogs
+- Method: POST
+- Endpoint: "/api/posts"
+- Description: Creates a new blog post.
 
-Endpoint:
+Request Body:
 
-/api/posts
+{
+  "title": "My First Blog",
+  "category": "Technology",
+  "author": "Khairunnisa",
+  "description": "Introduction to my blog",
+  "content": "This is my blog content",
+  "image": "image_url"
+}
 
-Purpose: Retrieves blog posts.
+Requires authentication.
 
-POST – Create Blog
+5. Update a Blog Post
 
-Endpoint:
+- Method: PUT
+- Endpoint: "/api/posts/:id"
+- Description: Updates an existing blog post.
 
-/api/posts
+Requires authentication and appropriate permissions.
 
-Purpose: Creates a new blog post.
+6. Delete a Blog Post
 
-PUT – Update Blog
+- Method: DELETE
+- Endpoint: "/api/posts/:id"
+- Description: Deletes a blog post.
 
-Endpoint:
+Requires authentication and appropriate permissions.
 
-/api/posts/:id
+C. Image Upload API
 
-Purpose: Updates an existing blog post.
+7. Upload an Image
 
-DELETE – Delete Blog
+- Method: POST
+- Endpoint: "/api/upload"
+- Description: Uploads an image using Cloudinary.
 
-Endpoint:
+Request Type:
 
-/api/posts/:id
+multipart/form-data
 
-Purpose: Deletes a blog post.
+The image is uploaded to Cloudinary, and its URL is returned for use in blog posts.
 
-Note: Verify the HTTP methods, route paths, request bodies, and authentication requirements against your actual backend route files before publishing.
+D. Search, Category Filtering and Pagination
 
----
+The blog listing API supports the application's search, category filtering and pagination functionality.
 
-7. Database Management
+- Search: Find blog posts using keywords.
+- Category Filtering: Display posts belonging to a selected category.
+- Pagination: Display blog posts across multiple pages.
 
-MongoDB is used as the database for storing application information.
+These features are implemented through the blog listing API.
 
-The database manages:
+7. Authentication and Security
 
-- User information
-- Blog titles
-- Blog descriptions
-- Blog content
-- Categories
-- Author information
-- Image URLs
-- Post dates
+BlogSpace uses JWT authentication to protect user operations.
 
-Cloudinary
+Security features include:
 
-Cloudinary is used to upload and store blog images.
+- Password-based user authentication.
+- JWT token verification.
+- Protected API routes.
+- Role-based access control.
+- Admin and User permissions.
+- Environment variables for sensitive credentials.
 
-It helps manage image storage and provides image URLs that can be used in blog posts.
-
----
-
-8. System Architecture
-
-The following diagram represents the overall architecture of the BlogSpace application.
-
-!["BlogSpace Architecture"](screenshots/architecture.png)
-
-Application Workflow
-
-1. The user interacts with the React frontend.
-2. The frontend sends requests to the backend REST APIs.
-3. Node.js and Express.js process the requests.
-4. MongoDB stores and retrieves application data.
-5. Cloudinary stores uploaded images.
-6. The backend sends responses to the frontend.
-
----
-
-9. Project Screenshots
+8.Project Screenshots
 
 Homepage
 
@@ -341,93 +286,69 @@ image Upload Page
 !["Blog Details Page"](screenshots/backend.png)
 
 ---
+9. System Architecture
+
+The application follows a full-stack architecture.
+
+        USER
+          |
+          v
+   REACT FRONTEND
+          |
+          v
+    EXPRESS REST API
+          |
+     +----+-----+
+     |          |
+     v          v
+  MONGODB    CLOUDINARY
+  DATABASE   IMAGE STORAGE
+     |
+     v
+  BLOG DATA
+
+Architecture Diagram:
+
+!["Architecture"](screenshots/architecture.png)
 
 10. Testing
 
-Vitest is used for backend testing.
+Backend API testing is performed using Vitest.
 
-Testing helps verify API functionality and identify errors.
+To execute the tests:
 
-Run Tests
-
-Inside the backend folder:
-
+cd backend
 npm test
 
-Generate Coverage Report
+To generate the coverage report:
 
 npm run coverage
 
-The coverage report helps evaluate how much of the application code is covered by tests.
+Testing helps verify API functionality and identify errors.
 
----
+11. Deployment
 
-11. Security Features
-
-The application includes the following security features:
-
-- JWT-based authentication.
-- Protected API routes.
-- Role-based access control.
-- Environment variables for sensitive credentials.
-- Input validation.
-- User authentication and authorization.
-
----
-
-12. Deployment
-
-The application is designed for full-stack deployment.
+The application uses:
 
 - Frontend: Vercel
 - Backend: Render
 - Database: MongoDB Atlas
 - Image Storage: Cloudinary
 
-Deployment URLs:
+Environment variables are configured in the deployment platform.
 
-Frontend: YOUR_FRONTEND_DEPLOYMENT_URL
+12. Project Demo Video
 
-Backend: YOUR_BACKEND_DEPLOYMENT_URL
+[Add your Google Drive Demo Video Link Here]
 
----
+13. What I Learned
 
-13. Future Improvements
+Through this project, I learned how to develop a complete full-stack web application using React, Node.js, Express.js and MongoDB. I gained practical experience in developing REST APIs, implementing JWT authentication, managing user roles, performing CRUD operations, integrating Cloudinary for image uploads, implementing search and pagination, testing backend APIs using Vitest, and deploying applications using Vercel and Render.
 
-The following features can be added in future versions:
+This project improved my problem-solving skills and helped me understand how frontend, backend and database systems work together in a real-world application.
 
-- Comments and replies.
-- Like and bookmark functionality.
-- User profile management.
-- Improved admin dashboard.
-- Email notifications.
-- Additional blog customization features.
+14. Conclusion
 
----
+BlogSpace demonstrates the development of a full-stack blogging platform with authentication, blog management, image uploading, search, filtering and pagination.
 
-14. What I Learned
-
-Through this project, I learned how to develop a full-stack web application using React.js, Node.js, Express.js, and MongoDB. I gained practical experience in creating REST APIs, implementing JWT authentication, managing blog posts, uploading images using Cloudinary, and implementing search, category filtering, and pagination. I also learned about role-based access control, backend API testing using Vitest, application security, GitHub version control, and full-stack deployment. This project improved my problem-solving skills and gave me practical experience in developing and managing a complete web application.
-
----
-
-15. Author
-
-Khairunnisa Athani
-
-- GitHub: https://github.com/Khairunnisaathani
-- LinkedIn: https://www.linkedin.com/in/khairunnisa-athani-963186444/
-
----
-
-Project Information
-
-Project Name: BlogSpace
-
-Project Type: Full Stack Web Application
-
-Project Status: Development Completed
-
-Documentation: Week 8 – SDM Technology Internship
-
----
+The project helped me gain practical experience in full-stack development and understand the complete software development process.
