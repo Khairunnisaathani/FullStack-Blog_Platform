@@ -128,6 +128,49 @@ npm install
 Step 5: Configure Environment Variables
 
 
+Step 5: Configure Environment Variables
+
+Create a ".env" file inside the "backend" folder to configure the application.
+
+Add the following environment variables:
+
+PORT=5001
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_cloudinary_api_key
+CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+
+Environment Variable Description
+
+Variable| Description
+PORT| Specifies the port number used by the backend server.
+MONGODB_URI| MongoDB Atlas connection string used to connect the database.
+JWT_SECRET| Secret key used to generate and verify JWT authentication tokens.
+CLOUDINARY_CLOUD_NAME| Cloudinary account cloud name.
+CLOUDINARY_API_KEY| Cloudinary API key used for image uploads.
+CLOUDINARY_API_SECRET| Cloudinary API secret used for secure image uploads.
+
+Where to Get the Credentials
+
+- MongoDB URI: MongoDB Atlas → Database → Connect → Drivers.
+- JWT Secret: Generate your own strong, private secret key.
+- Cloudinary credentials: Cloudinary Dashboard → API Environment Details.
+
+Configuration Instructions
+
+1. Create a ".env" file inside the backend folder.
+2. Add the environment variable names.
+3. Replace example values with your actual credentials.
+4. Save the file.
+5. Restart the backend server.
+
+Security Instructions:
+
+- Never upload ".env" to GitHub.
+- Add ".env" to ".gitignore".
+- Never expose passwords, API keys, or secret keys.
+- Configure the same environment variables securely in your deployment platform.
 
 
 Step 6: Start the Backend Server
