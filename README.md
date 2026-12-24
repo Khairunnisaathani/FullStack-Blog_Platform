@@ -262,7 +262,7 @@ It helps manage image storage and provides image URLs that can be used in blog p
 
 The following diagram represents the overall architecture of the BlogSpace application.
 
-["BlogSpace Architecture"](screenshots/architecture.png)
+!["BlogSpace Architecture"](screenshots/architecture.png)
 
 Application Workflow
 
@@ -279,23 +279,23 @@ Application Workflow
 
 Homepage
 
-"BlogSpace Homepage" (screenshots/homepage.png)
+!["BlogSpace Homepage"](screenshots/userhomepage.png)
 
-Login Page
+ Admin Login Page
 
-!["Login Page"](screenshots/login.png)
+!["Login Page"](screenshots/adminpage.png)
 
-Signup Page
+User Page
 
-!["Signup Page"](screenshots/signup.png)
+!["Signup Page"](screenshots/userpage.png)
 
-Create Blog Page
+image Upload Page
 
-!["Create Blog Page"](screenshots/create-blog.png)
+!["Create Blog Page"](screenshots/imageupload.png)
 
-Blog Details Page
+ Backend Page
 
-!["Blog Details Page"](screenshots/blog-details.png)
+!["Blog Details Page"](screenshots/backend.png)
 
 ---
 
