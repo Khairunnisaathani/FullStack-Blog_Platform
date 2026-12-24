@@ -1,66 +1,390 @@
-Security and Performance Review
+BlogSpace – Full Stack Blog Platform
 
-Security and performance improvements were implemented in the BlogSpace full-stack application to make it safer, more reliable, and efficient.
+A full-stack blogging application where users can create, read, update, and delete blog posts. BlogSpace provides a simple and user-friendly platform to share ideas, stories, and knowledge.
 
-1. Input Validation
+---
 
-- Added input validation using Express Validator.
-- Title must contain at least 3 characters.
-- Required fields cannot be empty.
-- Content must contain at least 10 characters.
-- Invalid data is rejected before it is saved to MongoDB.
+1. Project Overview
 
-Benefit: Prevents invalid and incomplete data from entering the database.
+BlogSpace is a full-stack web application developed using React.js, Node.js, Express.js, and MongoDB.
 
-2. CORS Security
+The application allows users to register, log in, create blog posts, upload images, search articles, filter blogs by category, and manage their content.
 
-- Configured CORS in the Express backend.
-- Allowed requests from the authorised frontend origin.
-- Configured permitted HTTP methods and request headers.
+It provides authentication, role-based access control, image storage, and a responsive user interface.
 
-Benefit: Controls which browser-based frontend origins can access the backend API.
+---
 
-3. Rate Limiting
+2. Features
 
-- Integrated "express-rate-limit".
-- Applied rate limiting to authentication routes.
-- Limited login and signup requests to 10 requests per 15 minutes.
+- User Registration and Login
+- JWT-based Authentication
+- Create New Blog Posts
+- View Blog Posts
+- Edit Existing Blog Posts
+- Delete Blog Posts
+- Image Upload using Cloudinary
+- Search Blog Posts
+- Filter Blogs by Category
+- Pagination
+- Role-Based Access Control
+- Protected API Routes
+- Responsive User Interface
 
-Benefit: Helps protect authentication routes against excessive repeated requests and brute-force attempts.
+---
 
-4. Environment Variables and Secret Protection
+3. Technologies Used
 
-- Stored sensitive configuration in environment variables.
-- Used ".env" for MongoDB URI, JWT secret and Cloudinary credentials.
-- Added ".env" to ".gitignore".
-- Avoided uploading sensitive credentials to GitHub.
+Frontend
 
-Benefit: Keeps important application credentials separate from the source code.
+- React.js
+- HTML5
+- CSS3
+- JavaScript
+- Vite
 
-5. Image Optimisation
+Backend
 
-- Used Cloudinary for image uploads and storage.
-- Restricted image uploads to supported image formats.
-- Set a maximum image size of 5 MB.
-- Applied automatic image quality using "quality: "auto"".
-- Used "fetch_format: "auto"" to deliver suitable image formats.
-- Applied image resizing transformations with a maximum width and height of 1200 pixels.
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JSON Web Token (JWT)
+- Multer
+- Cloudinary
 
-Benefit: Helps reduce image size and improve image delivery and website loading performance.
+Testing
 
-Testing and Verification
+- Vitest
+- API Testing
 
-The following checks were performed:
+Development Tools
 
-- Verified input validation for required fields.
-- Tested authentication rate limiting.
-- Checked CORS configuration.
-- Verified environment variable protection.
-- Tested image uploads.
-- Confirmed MongoDB Atlas connection.
-- Verified retrieval of existing blog articles through the Posts API.
-- Confirmed that the existing 11 articles were accessible.
+- Visual Studio Code
+- Git
+- GitHub
+- Postman
 
-Conclusion
+---
 
-The security and performance review improved the reliability and protection of the BlogSpace application. Input validation, CORS configuration, rate limiting, environment variable protection and image optimisation help make the application more secure and efficient.
+4. Project Folder Structure
+
+FullStack-Blog_Platform/
+│
+├── public/
+│
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── assets/
+│   └── App.jsx
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── tests/
+│   ├── server.js
+│   └── package.json
+│
+├── screenshots/
+│   ├── architecture.png
+│   ├── homepage.png
+│   ├── login.png
+│   ├── signup.png
+│   ├── create-blog.png
+│   └── blog-details.png
+│
+├── package.json
+├── README.md
+└── .gitignore
+
+Note: This is the intended structure. Actual component and folder names may differ in your repository.
+
+---
+
+5. Installation and Setup
+
+Follow these steps to run the project locally.
+
+Step 1: Clone the Repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+Step 2: Open the Project
+
+cd FullStack-Blog_Platform
+
+Step 3: Install Frontend Dependencies
+
+npm install
+
+Step 4: Install Backend Dependencies
+
+cd backend
+npm install
+
+Step 5: Configure Environment Variables
+
+
+
+
+Step 6: Start the Backend Server
+
+Inside the backend folder, run:
+
+npm run dev
+
+Backend server:
+
+http://localhost:5001
+
+Step 7: Start the Frontend
+
+Open another terminal in the main project folder.
+
+Run:
+
+npm run dev
+
+Open the local URL displayed by Vite, usually:
+
+http://localhost:5173
+
+---
+
+6. API Documentation
+
+The backend provides REST APIs for authentication, blog management, and image uploads.
+
+Base URL
+
+http://localhost:5001
+
+Authentication APIs
+
+Method| Endpoint| Description
+POST| /api/auth/signup| Register a new user
+POST| /api/auth/login| Login an existing user
+
+Blog Management APIs
+
+Method| Endpoint| Description
+GET| /api/posts| Retrieve all blog posts
+POST| /api/posts| Create a new blog post
+PUT| /api/posts/:id| Update an existing blog post
+DELETE| /api/posts/:id| Delete a blog post
+
+Image Upload API
+
+Method| Endpoint| Description
+POST| /api/upload| Upload an image using Cloudinary
+
+API Request Details
+
+POST – Register User
+
+Endpoint:
+
+/api/auth/signup
+
+Purpose: Creates a new user account.
+
+POST – Login User
+
+Endpoint:
+
+/api/auth/login
+
+Purpose: Authenticates a registered user.
+
+GET – Retrieve Blogs
+
+Endpoint:
+
+/api/posts
+
+Purpose: Retrieves blog posts.
+
+POST – Create Blog
+
+Endpoint:
+
+/api/posts
+
+Purpose: Creates a new blog post.
+
+PUT – Update Blog
+
+Endpoint:
+
+/api/posts/:id
+
+Purpose: Updates an existing blog post.
+
+DELETE – Delete Blog
+
+Endpoint:
+
+/api/posts/:id
+
+Purpose: Deletes a blog post.
+
+Note: Verify the HTTP methods, route paths, request bodies, and authentication requirements against your actual backend route files before publishing.
+
+---
+
+7. Database Management
+
+MongoDB is used as the database for storing application information.
+
+The database manages:
+
+- User information
+- Blog titles
+- Blog descriptions
+- Blog content
+- Categories
+- Author information
+- Image URLs
+- Post dates
+
+Cloudinary
+
+Cloudinary is used to upload and store blog images.
+
+It helps manage image storage and provides image URLs that can be used in blog posts.
+
+---
+
+8. System Architecture
+
+The following diagram represents the overall architecture of the BlogSpace application.
+
+["BlogSpace Architecture"](screenshots/architecture.png)
+
+Application Workflow
+
+1. The user interacts with the React frontend.
+2. The frontend sends requests to the backend REST APIs.
+3. Node.js and Express.js process the requests.
+4. MongoDB stores and retrieves application data.
+5. Cloudinary stores uploaded images.
+6. The backend sends responses to the frontend.
+
+---
+
+9. Project Screenshots
+
+Homepage
+
+"BlogSpace Homepage" (screenshots/homepage.png)
+
+Login Page
+
+!["Login Page"](screenshots/login.png)
+
+Signup Page
+
+!["Signup Page"](screenshots/signup.png)
+
+Create Blog Page
+
+!["Create Blog Page"](screenshots/create-blog.png)
+
+Blog Details Page
+
+!["Blog Details Page"](screenshots/blog-details.png)
+
+---
+
+10. Testing
+
+Vitest is used for backend testing.
+
+Testing helps verify API functionality and identify errors.
+
+Run Tests
+
+Inside the backend folder:
+
+npm test
+
+Generate Coverage Report
+
+npm run coverage
+
+The coverage report helps evaluate how much of the application code is covered by tests.
+
+---
+
+11. Security Features
+
+The application includes the following security features:
+
+- JWT-based authentication.
+- Protected API routes.
+- Role-based access control.
+- Environment variables for sensitive credentials.
+- Input validation.
+- User authentication and authorization.
+
+---
+
+12. Deployment
+
+The application is designed for full-stack deployment.
+
+- Frontend: Vercel
+- Backend: Render
+- Database: MongoDB Atlas
+- Image Storage: Cloudinary
+
+Deployment URLs:
+
+Frontend: YOUR_FRONTEND_DEPLOYMENT_URL
+
+Backend: YOUR_BACKEND_DEPLOYMENT_URL
+
+---
+
+13. Future Improvements
+
+The following features can be added in future versions:
+
+- Comments and replies.
+- Like and bookmark functionality.
+- User profile management.
+- Improved admin dashboard.
+- Email notifications.
+- Additional blog customization features.
+
+---
+
+14. What I Learned
+
+Through this project, I learned how to develop a full-stack web application using React.js, Node.js, Express.js, and MongoDB. I gained practical experience in creating REST APIs, implementing JWT authentication, managing blog posts, uploading images using Cloudinary, and implementing search, category filtering, and pagination. I also learned about role-based access control, backend API testing using Vitest, application security, GitHub version control, and full-stack deployment. This project improved my problem-solving skills and gave me practical experience in developing and managing a complete web application.
+
+---
+
+15. Author
+
+Khairunnisa Athani
+
+- GitHub: https://github.com/Khairunnisaathani
+- LinkedIn: https://www.linkedin.com/in/khairunnisa-athani-963186444/
+
+---
+
+Project Information
+
+Project Name: BlogSpace
+
+Project Type: Full Stack Web Application
+
+Project Status: Development Completed
+
+Documentation: Week 8 – SDM Technology Internship
+
+---
